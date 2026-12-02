@@ -24,7 +24,8 @@ class State(TypedDict):
     query: str           # the search text currently in use
     docs: list[dict]     # chunks from the latest search
     first_docs: list[dict]  # chunks from the very first search (plain RAG)
-    relevant: bool       # did the grader say the chunks help
+    relevant: bool       # did the grader find a real quote
+    judge_yes: bool      # did the judge say the quote answers every part (recorded, not used for routing)
     attempts: int        # how many rewrites so far
     tried: list[str]     # every search text used so far
     history: list[dict]  # earlier turns: {"q": ..., "a": ...}
@@ -71,7 +72,7 @@ def page_hit(docs, source, page):
 # contextualize: resets the per-question fields and turns a follow-up into a standalone question
 def contextualize(state):
     history = state.get("history", [])
-    fresh = {"docs": [], "first_docs": [], "relevant": False,
+    fresh = {"docs": [], "first_docs": [], "relevant": False, "judge_yes": False,
              "attempts": 0, "tried": [], "answer": "", "cite": ""}
 
     if len(history) == 0:
@@ -193,7 +194,8 @@ def grade(state):
     print("   quote:", quote[:100].replace("\n", " "))
     print("   real quote:", real)
 
-    # a real quote is not enough: it must also give the answer to every part of the question
+    # the judge's verdict is only recorded: a real quote goes to the answer step either way,
+    # because the judge rejected quotes that did answer the question
     answers = False
     if real:
         check = (
@@ -207,9 +209,9 @@ def grade(state):
         print("   answers every part:", answers)
 
     cite = ""
-    if real and answers:
+    if real:
         cite = doc["source"] + " p." + str(doc["page"])
-    return {"relevant": real and answers, "cite": cite}
+    return {"relevant": real, "judge_yes": answers, "cite": cite}
 
 
 # rewrite: asks the model for a better search query and counts the attempt
@@ -321,7 +323,8 @@ def evaluate_agent(graph, tests):
         print("   QUESTION:", question)
         print("   ANSWER:  ", result["answer"].replace("\n", " "))
         saved.append({"n": i + 1, "question": question, "answer": result["answer"],
-                      "searched": result["tried"], "page_hit": agent})
+                      "searched": result["tried"], "page_hit": agent,
+                      "real_quote": result["relevant"], "judge_yes": result["judge_yes"]})
 
     # save every answer so they can be checked by hand against the PDFs
     f = open("agent_answers.json", "w")

@@ -132,7 +132,7 @@ To rebuild from scratch after changing the papers or the chunking, delete `chrom
 | `agent.py` | LangGraph agent: retrieve, grade, rewrite, answer or refuse |
 | `extract.py` | Pydantic-validated extraction |
 | `compare_models.py` | Model comparison |
-| `agent_answers.json` | Saved answers from the latest agent run |
+| `agent_answers.json` | Saved answers and judge verdicts from the latest agent run |
 | `extracted_papers.json` | Saved extraction output |
 | `legacy/` | Earlier drafts, kept for reference. The results below do not come from them. |
 
@@ -170,16 +170,33 @@ At top 5, vector search catches up on both measures. The hybrid gain is a top-3 
 | Quote grader | 100% | 95% | 3 of 20 | ~18 min |
 | + fuzzy quote match, two-sentence quotes, citations | 100% | 100% | 0 of 20 | 17.5 min |
 | + "quote must answer every part" check | 100% | 100% | 5 of 20 | 27.8 min |
+| + judge verdict recorded but no longer blocking (current code) | 100% | 100% | 0 of 20 | 22.0 min |
 
 "Plain RAG" is the page hit of the first search. "Agent" is the page hit of the last search, after any rewrites. Hybrid retrieval moved the numbers. The agent loop did not improve page hit over plain RAG.
 
-### Answer check, latest version (hand-checked against the PDFs)
+### Answer check (hand-checked against the PDFs)
+
+**Strict judge** ("quote must answer every part" blocks the answer):
 
 - 14 of 20 fully correct
 - 1 partly correct (the definition of oversampling)
 - 2 correct refusals (the answer text was never retrieved)
 - 3 refusals of answerable questions: Q5 and Q6 clearly wrong, Q3 borderline
 - 0 confident wrong answers
+
+**Judge not blocking** (current code). The six questions where the judge rejected a real quote were checked against the PDFs for this run. The other 14 answers are identical to the previous run.
+
+| | Strict judge | Judge not blocking |
+|---|---|---|
+| Fully correct | 14 | 17 |
+| Partly correct | 1 | 2 |
+| Correct refusals | 2 | 0 |
+| Refusals of answerable questions | 3 | 0 |
+| Confident wrong answers | 0 | 1 |
+
+- Q3, Q5 and Q6 are now answered correctly.
+- Q10 is now confidently wrong: it says the condition number is 1 at t = 0 and λmax/λmin at t = 1, which is the wrong way round. The retrieved chunk stops just before the statement that gives the answer.
+- Q13 is now partly correct: it gives the radius (4) and says "I don't know" for the observed fraction, which was not retrieved. The "I don't know" count above only counts answers that start with it, so this one is not included.
 
 ### Model comparison (same chunks from vector search, first 10 questions)
 
@@ -213,17 +230,19 @@ The scripts in `legacy/` write to the same cache filenames, which makes this eas
 - **Loosening the match.** Math garbled by PDF extraction breaks exact matching. Matching on overlapping three-word groups, allowing two sentences and adding citations (on top of hybrid search) took refusals to 0 of 20.
 - **Tightening again.** A second check, asking whether the quote answers every part of the question, brought refusals back to 5 of 20. Two are right. In the other three, the judge rejected a real quote.
 
-**Next fix to try (not applied):** if the quote is real but the judge rejects it, still send the chunks to the answer step, which can say "I don't know" itself.
+- **Letting real quotes through.** The judge's verdict is now recorded in `agent_answers.json` but does not block. It rejected a real quote on six questions. On four (Q3, Q5, Q6, Q12) the answer from those chunks was correct. On the other two (Q10, Q13) the rejection was justified, because the chunks did not hold the whole answer. The answer step handled Q13 honestly and got Q10 wrong, although its prompt allows "I don't know".
+
+**Lesson:** a quote that really is in the paper can still fail to answer the question. The strict judge traded three lost answers for no wrong ones; removing its veto traded them back for one wrong answer. Which is better depends on what a wrong answer costs. With the veto gone, the judge call only adds a log entry and some run time.
 
 ### The agent did not beat plain RAG
 
-With hybrid search, the first retrieval already hit the right page on all 20 questions, so rewrites had nothing left to gain on this metric. The improvement over the vector-search runs came from retrieval. What the agent added was citations and the ability to refuse, at the cost of run time.
+With hybrid search, the first retrieval already hit the right page on all 20 questions, so rewrites had nothing left to gain on this metric. The improvement over the vector-search runs came from retrieval. What the agent added was citations and a refusal path, at the cost of run time. In the current version that path was never taken on the 20 questions.
 
 ## Limitations
 
 - **Evaluation.** The same 20 questions were used to find and fix problems, so these numbers are optimistic. There is no held-out set.
-- **Page hit is not answer accuracy.** It measures retrieval. The latest agent scores 100% page hit even on the two questions it correctly refused: the right page was retrieved, but not the text with the answer.
-- **Agent.** The latest version refused 5 of 20. Two refusals were correct, Q5 and Q6 were not, and Q3 is borderline.
+- **Page hit is not answer accuracy.** It measures retrieval. The current agent scores 100% page hit, including on Q10, which it answers wrongly: the right page was retrieved, but not the text with the answer.
+- **Agent.** The strict-judge version refused 5 of 20: two correctly, Q5 and Q6 wrongly, and Q3 borderline. The current version refuses none and answers Q10 wrongly. The judge change was chosen after seeing those refusals on these same questions.
 - **Small sample.** The 95% vs 85% chunk-size gap and the hybrid gain come from one corpus. On 20 questions, one question is 5 points.
 - **Extraction is unfinished.** Only the titles are checked. The planned metadata cleaning, the `pymupdf` vs `pdfplumber` comparison, and feeding the metadata back into Chroma are not done. `legacy/extractRagFull.py` has an earlier attempt at cleaning and metadata filtering, with no checked results.
 - **Tests.** There are no automated tests.
