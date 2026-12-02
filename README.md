@@ -34,7 +34,7 @@ ollama pull nomic-embed-text
 
 These steps have not been tested on a Windows machine. The pinned package versions do publish Windows (x64) or platform-independent builds on PyPI.
 
-Install Ollama and Python 3.12 (or use the installers from [ollama.com](https://ollama.com/download) and [python.org](https://www.python.org/downloads/)), then open a new PowerShell window in the repo folder.
+First install Ollama and Python 3.12, either with the two commands below or with the installers from [ollama.com](https://ollama.com/download) and [python.org](https://www.python.org/downloads/).
 
 ```powershell
 winget install Ollama.Ollama
@@ -43,6 +43,8 @@ winget install Ollama.Ollama
 ```powershell
 winget install Python.Python.3.12
 ```
+
+Then open a new PowerShell window in the repo folder, so it picks up both programs.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -200,7 +202,7 @@ A run reported 0% and raised no error. The output and the exact cause were not r
 - `build_collection` adds data only when the Chroma collection is empty. A non-empty collection is reused even if the chunks have changed.
 - A retrieval miss is a normal result, so stale data shows up as a low score and not as an exception.
 
-The scripts in `legacy/` write to the same cache filenames, which makes this easier to hit. A proper fix, not yet done, is to key the cache and the collection on a hash of the chunk texts and the embedding model name.
+The scripts in `legacy/` write to the same cache filenames, which makes this easier to hit. `legacy/ragFull.py` reads the PDFs in `os.listdir` order, while `ragp1.py` sorts them. On the machine used here those orders differ, yet both give 1,031 chunks at size 800, so either script would accept the other's `embeddings_800.json` and attach vectors to the wrong chunks. Delete the cache when switching between them. A proper fix, not yet done, is to key the cache and the collection on a hash of the chunk texts and the embedding model name.
 
 **Lesson:** treat a score of exactly 0% as a likely pipeline bug before blaming the retriever.
 
