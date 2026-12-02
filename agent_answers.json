@@ -1,0 +1,193 @@
+[
+  {
+    "n": 1,
+    "question": "How many products did the three-month Study 2 inventory-ordering deployment cover?",
+    "answer": "approximately 100K products\nSource: ragTest3.pdf p.4",
+    "searched": [
+      "How many products did the three-month Study 2 inventory-ordering deployment cover?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 2,
+    "question": "What aggregate-inbound MAPE did the simulator reach in Study 1 and Study 2 when it replayed realized exogenous sequences against realized outcomes?",
+    "answer": "13.2 \u00b1 2.4% in Study 1 and 11.8 \u00b1 2.6% in Study 2\nSource: ragTest3.pdf p.4",
+    "searched": [
+      "What aggregate-inbound MAPE did the simulator reach in Study 1 and Study 2 when it replayed realized exogenous sequences against realized outcomes?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 3,
+    "question": "In Study 2, which forecast horizon had the largest MAPE reduction from online calibration, and what were the before and after values?",
+    "answer": "I don't know. I could not find this in the documents.",
+    "searched": [
+      "In Study 2, which forecast horizon had the largest MAPE reduction from online calibration, and what were the before and after values?",
+      "Study 2 forecasting horizon MAPE reduction online model calibration pre-calibration post-calibration",
+      "Study 2 forecast horizon length mean absolute percentage error MAPE reduction online model calibration pre-calibration MAPE post-calibration MAPE"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 4,
+    "question": "What lookback length H and forecast horizon L does the response forecaster use, and what is the encoder output dimension?",
+    "answer": "H = 64, L = 26, encoder output dimension = 32\nSource: ragTest3.pdf p.9",
+    "searched": [
+      "What lookback length H and forecast horizon L does the response forecaster use, and what is the encoder output dimension?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 5,
+    "question": "How many multi-slide patients were used to measure NEO's intraclass correlation, and what ICC(1,1) did it reach?",
+    "answer": "I don't know. I could not find this in the documents.",
+    "searched": [
+      "How many multi-slide patients were used to measure NEO's intraclass correlation, and what ICC(1,1) did it reach?",
+      "intraclass correlation coefficient ICC(1,1) multiple tissue sections per patient neoplastic biomarkers sample size",
+      "neoplastic biomarkers multiple tissue sections per patient intraclass correlation coefficient ICC(1,1) sample size"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 6,
+    "question": "How much did NEO's predictions change, in median relative terms, when only 50 patches were used instead of all patches?",
+    "answer": "I don't know. I could not find this in the documents.",
+    "searched": [
+      "How much did NEO's predictions change, in median relative terms, when only 50 patches were used instead of all patches?",
+      "NEO median relative error 50 patches vs full patches",
+      "NEO median relative error patch count 50 vs full"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 7,
+    "question": "Which ten genes were most associated with pCR on the cross-validation cohorts?",
+    "answer": "AIM2, GZMB, APOBEC3A, LAMP3, TNIP3, CTLA4, ADAMDEC1, CYB5R4, TAP2, and APOL4\nSource: ragTest2.pdf p.10",
+    "searched": [
+      "Which ten genes were most associated with pCR on the cross-validation cohorts?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 8,
+    "question": "Which algorithm and which data subset were used to fit the ICA model that reduces H&E-inferred expression to five components?",
+    "answer": "FastICA algorithm and TCGA validation subset\nSource: ragTest2.pdf p.15",
+    "searched": [
+      "Which algorithm and which data subset were used to fit the ICA model that reduces H&E-inferred expression to five components?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 9,
+    "question": "How many folds does model development use under the multiple-source cross-validation protocol, and what does each fold hold out?",
+    "answer": "Model development uses three folds, and each fold holds out one of the Omica, NYU, and Gundersen cohorts.\nSource: ragTest2.pdf p.15",
+    "searched": [
+      "How many folds does model development use under the multiple-source cross-validation protocol, and what does each fold hold out?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 10,
+    "question": "According to the proposition on regularization of posterior curvature, what is the condition number of the diffusion curvature at t = 0 and at t = 1?",
+    "answer": "I don't know. I could not find this in the documents.",
+    "searched": [
+      "According to the proposition on regularization of posterior curvature, what is the condition number of the diffusion curvature at t = 0 and at t = 1?",
+      "condition number of Fisher information matrix in variational posterior regularization at t=0 and t=1",
+      "variational posterior regularization condition number Fisher information matrix t=0 t=1"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 11,
+    "question": "In the linear-Gaussian ellipse tests, what dimension and what epsilon are used to construct the prior covariance Sigma = Q Lambda Q^T + epsilon I?",
+    "answer": "dimension = 10, epsilon = 10^-3\nSource: ragTest4.pdf p.14",
+    "searched": [
+      "In the linear-Gaussian ellipse tests, what dimension and what epsilon are used to construct the prior covariance Sigma = Q Lambda Q^T + epsilon I?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 12,
+    "question": "In Case 3 with sparse observation, what KL divergence did the perturbed state-space 3DEnVar still have after 50,000 iterations?",
+    "answer": "99\nSource: ragTest4.pdf p.18",
+    "searched": [
+      "In Case 3 with sparse observation, what KL divergence did the perturbed state-space 3DEnVar still have after 50,000 iterations?",
+      "Case 3 sparse observations 3DEnVar state-space perturbation KL divergence 50000 iterations"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 13,
+    "question": "In the heterogeneous Lorenz-96 experiment, what localization radius was chosen and what fraction of the state is observed?",
+    "answer": "I don't know. I could not find this in the documents.",
+    "searched": [
+      "In the heterogeneous Lorenz-96 experiment, what localization radius was chosen and what fraction of the state is observed?",
+      "Lorenz-96 heterogeneous observations localization radius observation density",
+      "Lorenz-96 heterogeneous observations localization radius observation density"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 14,
+    "question": "Between what KL values does EnSF plateau in the ill-conditioned Gaussian cases, and why is the flow-based update not exact?",
+    "answer": "EnSF plateaus at KL values between 0.07 and 0.33 in the ill-conditioned cases. The flow-based update is not exact because its guided score is an approximation away from t = 0.\nSource: ragTest4.pdf p.24",
+    "searched": [
+      "Between what KL values does EnSF plateau in the ill-conditioned Gaussian cases, and why is the flow-based update not exact?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 15,
+    "question": "Who initiated the systematic study of quantum dynamical optimization algorithms under the name Quantum Hamiltonian Descent?",
+    "answer": "Leng et al.\nSource: ragTest.pdf p.3",
+    "searched": [
+      "Who initiated the systematic study of quantum dynamical optimization algorithms under the name Quantum Hamiltonian Descent?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 16,
+    "question": "For central-path Schrodinger operators built from the Laplace-Beltrami operator of a barrier metric, what do the spectral-gap bounds avoid compared with Euclidean methods?",
+    "answer": "the Euclidean condition-number dependence\nSource: ragTest.pdf p.5",
+    "searched": [
+      "For central-path Schrodinger operators built from the Laplace-Beltrami operator of a barrier metric, what do the spectral-gap bounds avoid compared with Euclidean methods?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 17,
+    "question": "What is oversampling in the global spectral method, and which function space must the quadrature rule integrate exactly?",
+    "answer": "Oversampling is a quadrature rule that integrates exactly every function in V2N+K.\nSource: ragTest.pdf p.8",
+    "searched": [
+      "What is oversampling in the global spectral method, and which function space must the quadrature rule integrate exactly?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 18,
+    "question": "How many qubits does the global spectral method need on the flat torus, and how large is Q?",
+    "answer": "On the flat torus, the global spectral method needs a register of O(d log Q) qubits with Q = poly(d, 1/\u03f5) (Theorem 3.8).\nSource: ragTest.pdf p.12",
+    "searched": [
+      "How many qubits does the global spectral method need on the flat torus, and how large is Q?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 19,
+    "question": "What condition on N and q gives the Galerkin error bound for the Dyson series approach, and what is the bound?",
+    "answer": "N \u2265 K0 + (q-1)K for a positive integer q \u2265 2e\u00b7B1(t)\u00b7\u2225fK\u2225\u221e; \u2225uK(t) - uK,N(t)\u2225 \u2264 4\u00b72^(-q)\nSource: ragTest.pdf p.20",
+    "searched": [
+      "What condition on N and q gives the Galerkin error bound for the Dyson series approach, and what is the bound?"
+    ],
+    "page_hit": true
+  },
+  {
+    "n": 20,
+    "question": "Which proposition bounds the potential error from interpolation, and which Sobolev space must the periodic extension belong to?",
+    "answer": "Proposition 4.21 bounds the potential error from interpolation, and the periodic extension must belong to the Sobolev space Hd+2(Td).\nSource: ragTest.pdf p.100",
+    "searched": [
+      "Which proposition bounds the potential error from interpolation, and which Sobolev space must the periodic extension belong to?"
+    ],
+    "page_hit": true
+  }
+]

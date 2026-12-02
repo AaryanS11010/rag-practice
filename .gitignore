@@ -1,0 +1,19 @@
+# environment and caches
+.venv/
+__pycache__/
+.DS_Store
+
+# generated indexes and embeddings (rebuilt by ragp1.py)
+chroma_db/
+embeddings.json
+embeddings_*.json
+
+# generated results
+compare_results.json
+extracted.json
+
+# papers are not redistributed; see README for arXiv IDs
+docs/*.pdf
+
+# secrets
+.env

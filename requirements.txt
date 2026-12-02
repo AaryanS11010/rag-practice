@@ -1,0 +1,11 @@
+# Python 3.12
+pymupdf==1.28.2
+ollama==0.6.3
+chromadb==1.5.9
+langgraph==1.2.13
+pydantic==2.13.5
+
+# only needed for compare_models.py
+torch==2.14.1
+transformers==5.20.2
+huggingface_hub==1.33.0

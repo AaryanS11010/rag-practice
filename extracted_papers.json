@@ -1,0 +1,78 @@
+{
+  "ragTest.pdf": {
+    "title": "Quantum Simulation on Riemannian Manifolds",
+    "main_topic": "Quantum simulation of Schr\"odinger equation on Riemannian manifolds",
+    "methods": [
+      "Global spectral method based on eigenbasis of Laplace-Beltrami operator",
+      "Coherent simulation of local spectral methods on multiple charts"
+    ],
+    "datasets_or_systems": [
+      "Tori and spheres with standard metrics",
+      "Simplices with Wright-Fisher metric",
+      "Truncated positive orthants",
+      "Invertible affine images with log-barrier Hessian metric",
+      "\u2113p balls with Duffy map metric"
+    ],
+    "key_results": [
+      "Explicit and efficient quantum simulation algorithms for specified manifolds",
+      "Digital simulation with explicit error and cost bounds for nonlinear sigma models",
+      "Generalization and convergence analysis of Quantum Hamiltonian Descent for geodesically convex functions",
+      "Riemannian generalization of Real-Space Adiabatic Algorithm"
+    ],
+    "limitations": "not stated"
+  },
+  "ragTest2.pdf": {
+    "title": "Transcriptome-informed multi-modal AI for predicting neoadjuvant therapy response from breast cancer biopsies",
+    "main_topic": "predicting pathological complete response (pCR) to neoadjuvant therapy in breast cancer",
+    "methods": [
+      "two-stage AI model",
+      "first stage: learns transcriptome from histopathology using 8,742 patients across 32 cancer types",
+      "second stage: predicts pCR from inferred expression and clinical variables",
+      "developed using 1,080 patients (five cohorts)",
+      "evaluated in 1,412 patients (nine cohorts)"
+    ],
+    "datasets_or_systems": [
+      "8,742 patients across 32 cancer types (training)",
+      "1,412 patients across nine cohorts (evaluation)"
+    ],
+    "key_results": [
+      "pooled AUROC: 0.79 (95% CI: 0.73\u20130.85)"
+    ],
+    "limitations": "not stated"
+  },
+  "ragTest3.pdf": {
+    "title": "Forecasting from Counterfactual Simulator Rollouts: A Sim2Real Evaluation",
+    "main_topic": "Sim2Real forecasting for cold-start policy deployment",
+    "methods": [
+      "simulator rollouts",
+      "counterfactual scenarios",
+      "lightweight calibration"
+    ],
+    "datasets_or_systems": [
+      "two real-world inventory-control deployments"
+    ],
+    "key_results": [
+      "Study 1: 1.2\u20133.1 pp lower MAPE than historical real data",
+      "Study 2: 12.5\u201318.7 pp lower MAPE than historical real data",
+      "Calibration with early real observations: up to 2.5 pp error reduction"
+    ],
+    "limitations": "not stated"
+  },
+  "ragTest4.pdf": {
+    "title": "From Variational Optimization to Flow-Based Transport: Posterior-Geometry Regularization for Ill-Conditioned Data Assimilation",
+    "main_topic": "Data assimilation",
+    "methods": [
+      "flow-based transport",
+      "posterior-geometry regularization"
+    ],
+    "datasets_or_systems": [
+      "Lorenz-96 benchmark"
+    ],
+    "key_results": [
+      "reduced sensitivity to ill-conditioning",
+      "improved robustness",
+      "lower computational cost"
+    ],
+    "limitations": "Transformed problem remains strongly anisotropic with precise observations on high-variance prior directions"
+  }
+}
